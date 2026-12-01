@@ -15,8 +15,10 @@ public class CustomerController {
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)          // ← 201
-    public CustomerResponse create(@Valid @RequestBody CreateCustomerRequest req) {   // ← @Valid = Layer 1
-        return service.create(req);
+    @ResponseStatus(HttpStatus.CREATED)
+    public CustomerResponse create(
+            @RequestHeader(value = "Idempotency-Key", required = false) String idemKey,
+            @Valid @RequestBody CreateCustomerRequest req) {
+        return service.create(req, idemKey);
     }
 }
